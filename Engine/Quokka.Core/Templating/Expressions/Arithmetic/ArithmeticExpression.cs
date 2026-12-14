@@ -85,12 +85,23 @@ namespace Mindbox.Quokka
 				if (Math.Abs(value - (int)value) < Epsilon)
 					return intValue;
 				else
-					return (decimal)value;
+					return ToDecimalWithFifteenSignificantDigits(value);
 			}
 			catch (OverflowException ex)
 			{
 				throw CreateArithmeticOperationException(GetErrorReason(value), ex);
 			}
+		}
+
+		private static decimal ToDecimalWithFifteenSignificantDigits(double value)
+		{
+			if (!Double.IsFinite(value))
+				throw new OverflowException();
+
+			return Decimal.Parse(
+				value.ToString("G15", CultureInfo.InvariantCulture),
+				NumberStyles.Float,
+				CultureInfo.InvariantCulture);
 		}
 
 		protected ArithmeticOperationException CreateArithmeticOperationException(
