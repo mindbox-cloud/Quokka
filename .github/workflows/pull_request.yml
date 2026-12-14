@@ -20,25 +20,38 @@ jobs:
     - name: Check License Lines
       uses: kt3k/license_checker@v1.0.6
       
-    - name: Setup .NET 9.0
+    - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 9
-        
+        dotnet-version: |
+          8
+          9
+          10
+          11
+
     - name: Build
+      id: build
       run: dotnet build Engine/Quokka.slnx --configuration Release
- 
-    - name: Run tests net7
-      run: >
-        dotnet test Engine/Quokka.slnx --no-build -c Release -f net7.0 --logger "trx;LogFileName=test-results-net7.trx" || true
-        
+
     - name: Run tests net8
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       run: >
-        dotnet test Engine/Quokka.slnx --no-build -c Release -f net8.0 --logger "trx;LogFileName=test-results-net8.trx" || true
+        dotnet test Engine/Quokka.slnx --no-build -c Release -f net8.0 --logger "trx;LogFileName=test-results-net8.trx"
 
     - name: Run tests net9
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       run: >
-        dotnet test Engine/Quokka.slnx --no-build -c Release -f net9.0 --logger "trx;LogFileName=test-results-net9.trx" --collect:"XPlat Code Coverage" --results-directory coverage || true
+        dotnet test Engine/Quokka.slnx --no-build -c Release -f net9.0 --logger "trx;LogFileName=test-results-net9.trx"
+
+    - name: Run tests net10
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      run: >
+        dotnet test Engine/Quokka.slnx --no-build -c Release -f net10.0 --logger "trx;LogFileName=test-results-net10.trx" --collect:"XPlat Code Coverage" --results-directory coverage
+
+    - name: Run tests net11
+      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      run: >
+        dotnet test Engine/Quokka.slnx --no-build -c Release -f net11.0 --logger "trx;LogFileName=test-results-net11.trx"
 
     - name: Test report
       uses: dorny/test-reporter@v1
