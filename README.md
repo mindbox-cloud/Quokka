@@ -1,11 +1,5 @@
 # Quokka
-![master](https://github.com/mindbox-cloud/Quokka/workflows/master/badge.svg)
 
+**Репозиторий переехал и теперь приватный.** Код здесь больше не обновляется, новые версии пакета на nuget.org не выходят. Опубликованные версии остаются доступны.
 
-Шаблонизатор общего назначения (для email-рассылок и не только).
-
-## Документация
-
-* [Текстовое описание и примеры](https://help.mindbox.ru/шаблонизатор-подстановка-параметров-в-рассылки)
-* [Лексические правила](https://mindbox-cloud.github.io/Quokka/docs/diagrams/lex/index.html)
-* [Синтаксические правила](https://mindbox-cloud.github.io/Quokka/docs/diagrams/syntax/index.html)
+**This repository has moved and is now private.** The code here is no longer updated and no new versions will be published to nuget.org. Existing versions remain available.
